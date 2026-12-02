@@ -1,12 +1,199 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0F0C1D"><meta name="description" content="DEVIA 2.0 — Le devis artisan IA"><title>DEVIA 2.0</title><link rel="icon" href="./assets/mark.svg" type="image/svg+xml"><link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./styles.css"></head>
-<body><div class="safe-top"></div><header class="topbar"><a class="brand" href="#"><img src="./assets/mark.svg" alt="" width="42" height="42"><span>DEVIA <b>2.0</b></span></a><span class="tagline">LE DEVIS ARTISAN IA</span></header>
-<main class="app-shell"><section class="hero"><p class="eyebrow">LE DEVIS ARTISAN IA</p><h1>Vos devis professionnels, <span>simplement.</span></h1><p class="hero-copy">Décrivez votre chantier à la voix, ajoutez vos prestations et préparez un devis clair à envoyer à votre client.</p><button class="primary" id="newQuote">＋ Nouveau devis</button><p class="notice">Prototype local : les données restent dans ce navigateur.</p></section>
-<section class="stats"><article><small>Devis enregistrés</small><strong id="quoteCount">0</strong></article><article><small>Dernier total TTC</small><strong id="lastTotal">—</strong></article><article><small>État</small><strong class="ready">● Prêt</strong></article></section>
-<section class="panel" id="quoteSection"><div class="heading"><div><p class="eyebrow">CRÉATION RAPIDE</p><h2>Nouveau devis</h2></div><span class="step">Étape 1 / 3</span></div>
-<form id="quoteForm"><div class="fields"><label>Nom du client<input id="client" required placeholder="Ex. : Marie Dupont"></label><label>Email du client<input id="email" type="email" placeholder="client@exemple.fr"></label><label class="wide">Objet du devis<input id="title" required placeholder="Ex. : Rénovation salle de bains"></label></div>
-<div class="voice"><h3>🎙 Décrivez le chantier</h3><p>Dictez votre besoin ou saisissez-le directement.</p><div class="voice-row"><button class="secondary" type="button" id="voice">Démarrer la dictée</button><span id="voiceStatus">Dictée non démarrée</span></div><textarea id="description" rows="4" placeholder="Ex. : Dépose de l'ancien carrelage, préparation du sol, pose de 20 m²…"></textarea><small>La dictée dépend du navigateur. Sur iPhone, la dictée du clavier reste disponible.</small></div>
-<div class="heading"><h2>Prestations</h2><button class="text-button" type="button" id="addLine">＋ Ajouter une ligne</button></div><div class="table-wrap"><table><thead><tr><th>Désignation</th><th>Qté</th><th>Prix HT</th><th>Total HT</th><th></th></tr></thead><tbody id="lines"></tbody></table></div>
-<div class="totals"><label>TVA<select id="vat"><option value="20">20 %</option><option value="10">10 %</option><option value="5.5">5,5 %</option><option value="0">0 %</option></select></label><div><span>Total HT</span><b id="ht">0,00 €</b></div><div><span>TVA</span><b id="tax">0,00 €</b></div><div class="grand"><span>Total TTC</span><b id="ttc">0,00 €</b></div></div><div class="actions"><button class="secondary" type="button" id="reset">Réinitialiser</button><button class="primary" type="submit">Enregistrer le devis</button></div></form></section>
-<section class="panel history"><p class="eyebrow">HISTORIQUE LOCAL</p><h2>Mes devis</h2><div id="saved"><p class="empty">Aucun devis enregistré pour le moment.</p></div></section></main>
-<nav class="bottom-nav"><a class="active" href="#">⌂<small>Accueil</small></a><a href="#quoteSection">▤<small>Devis</small></a><a href="#quoteSection">♙<small>Clients</small></a><a href="#quoteSection">▦<small>Prestations</small></a><a href="#quoteSection">⚙<small>Réglages</small></a></nav><div class="safe-bottom"></div><script src="./app.js" defer></script></body></html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0F0C1D">
+  <meta name="description" content="DEVIA 2.0 — Le devis artisan IA">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="DEVIA">
+  <title>DEVIA 2.0</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#accueil" aria-label="DEVIA 2.0 — accueil">
+      <img src="./assets/mark.svg" alt="" width="40" height="40">
+      <span>DEVIA <b>2.0</b></span>
+    </a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#accueil" data-nav="accueil"><span aria-hidden="true">⌂</span><small>Accueil</small></a>
+      <a href="#devis" data-nav="devis"><span aria-hidden="true">▤</span><small>Devis</small></a>
+      <a href="#mes-devis" data-nav="mes-devis"><span aria-hidden="true">☰</span><small>Mes devis</small></a>
+      <a href="#entreprise" data-nav="entreprise"><span aria-hidden="true">⚙</span><small>Entreprise</small></a>
+    </nav>
+  </header>
+
+  <main class="app-shell">
+
+    <!-- ACCUEIL -->
+    <section class="view" data-view="accueil" aria-labelledby="home-title">
+      <div class="hero">
+        <p class="eyebrow">LE DEVIS ARTISAN IA</p>
+        <h1 id="home-title">Vos devis professionnels, <span>simplement.</span></h1>
+        <p class="hero-copy">Ajoutez vos prestations, calculez la TVA et l'acompte, puis enregistrez le devis ou imprimez-le en PDF.</p>
+        <button class="primary" type="button" id="newQuote">＋ Nouveau devis</button>
+        <p class="notice">Vos données restent sur cet appareil. Exportez une sauvegarde depuis « Entreprise ».</p>
+      </div>
+      <div class="stats" aria-label="Résumé">
+        <article><small>Devis</small><strong id="statCount">0</strong></article>
+        <article><small>Brouillons</small><strong id="statDrafts">0</strong></article>
+        <article><small>Dernier TTC</small><strong id="statLast">—</strong></article>
+      </div>
+      <section class="panel">
+        <div class="heading"><h2>Derniers devis</h2><button class="text-button" type="button" data-nav-go="mes-devis">Tout voir</button></div>
+        <div id="recentList" class="quote-list"></div>
+      </section>
+    </section>
+
+    <!-- DEVIS -->
+    <section class="view" data-view="devis" aria-labelledby="quote-title" hidden>
+      <div class="devis-layout">
+        <section class="panel form-panel">
+          <div class="heading">
+            <div>
+              <p class="eyebrow" id="quoteState">NOUVEAU DEVIS</p>
+              <h2 id="quote-title">Devis</h2>
+            </div>
+            <span class="step" id="quoteNumber">Brouillon</span>
+          </div>
+
+          <form id="quoteForm" novalidate>
+            <fieldset class="group">
+              <legend>Client</legend>
+              <div class="fields">
+                <label>Nom et prénom<input name="clientName" autocomplete="name" maxlength="120"></label>
+                <label>Entreprise<input name="clientCompany" autocomplete="organization" maxlength="120"></label>
+                <label class="wide">Adresse<input name="clientAddress" autocomplete="street-address" maxlength="160"></label>
+                <label>Code postal<input name="clientZip" inputmode="numeric" autocomplete="postal-code" maxlength="10"></label>
+                <label>Ville<input name="clientCity" autocomplete="address-level2" maxlength="80"></label>
+                <label>Téléphone<input name="clientPhone" type="tel" autocomplete="tel" maxlength="30"></label>
+                <label>Email<input name="clientEmail" type="email" autocomplete="email" maxlength="120"></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="group">
+              <legend>Projet</legend>
+              <div class="fields">
+                <label class="wide">Objet du devis<input name="title" placeholder="Ex. : Rénovation salle de bains" maxlength="160"></label>
+              </div>
+              <div class="voice">
+                <h3>🎙 Décrivez le chantier</h3>
+                <p>Dictez votre besoin ou saisissez-le directement.</p>
+                <div class="voice-row">
+                  <button class="secondary" type="button" id="voice" aria-pressed="false">Démarrer la dictée</button>
+                  <span class="voice-status" id="voiceStatus" role="status" aria-live="polite">Dictée non démarrée</span>
+                </div>
+                <label class="wide">Description<textarea name="description" rows="4" placeholder="Ex. : Dépose de l'ancien carrelage, préparation du sol, pose de 20 m²…" maxlength="2000"></textarea></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="group">
+              <legend>Prestations</legend>
+              <div id="lines" class="lines"></div>
+              <button class="secondary block" type="button" id="addLine">＋ Ajouter une prestation</button>
+            </fieldset>
+
+            <fieldset class="group">
+              <legend>Conditions</legend>
+              <div class="fields">
+                <label>Date du devis<input type="date" name="date"></label>
+                <label>Validité (jours)<input type="number" name="validityDays" inputmode="numeric" min="1" step="1"></label>
+                <label>Délai de réalisation<input name="delivery" placeholder="Ex. : 3 semaines" maxlength="120"></label>
+                <label>Conditions de paiement<input name="paymentTerms" placeholder="Ex. : Solde à réception" maxlength="160"></label>
+                <label>Acompte demandé<select name="depositType"><option value="percent">En pourcentage</option><option value="amount">En euros</option></select></label>
+                <label>Montant de l'acompte<input name="depositValue" type="number" inputmode="decimal" min="0" step="0.01"></label>
+                <label class="wide">Conditions particulières<textarea name="conditions" rows="3" maxlength="1000"></textarea></label>
+              </div>
+            </fieldset>
+
+            <section class="totals" id="totals" aria-label="Totaux"></section>
+
+            <div id="formMessages" class="messages" role="alert" hidden></div>
+
+            <div class="actions">
+              <button class="secondary" type="button" id="reset">Réinitialiser</button>
+              <button class="secondary" type="button" id="openPreview">Aperçu</button>
+              <button class="primary" type="submit" id="save">Enregistrer le devis</button>
+            </div>
+          </form>
+        </section>
+
+        <aside class="preview" id="preview" aria-label="Aperçu du devis">
+          <div class="preview-bar">
+            <button class="secondary" type="button" id="closePreview">Fermer</button>
+            <button class="primary" type="button" id="printQuote">Imprimer / PDF</button>
+          </div>
+          <div class="sheet" id="sheet"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- MES DEVIS -->
+    <section class="view" data-view="mes-devis" aria-labelledby="list-title" hidden>
+      <section class="panel">
+        <div class="heading"><div><p class="eyebrow">HISTORIQUE</p><h2 id="list-title">Mes devis</h2></div></div>
+        <div class="filters">
+          <label class="wide">Rechercher<input type="search" id="search" placeholder="Client, numéro, objet" autocomplete="off"></label>
+          <label>Statut<select id="statusFilter">
+            <option value="">Tous les statuts</option>
+            <option value="brouillon">En préparation</option>
+            <option value="envoyé">Envoyé</option>
+            <option value="accepté">Accepté</option>
+            <option value="refusé">Refusé</option>
+            <option value="archivé">Archivé</option>
+          </select></label>
+          <label>Tri<select id="sort">
+            <option value="desc">Plus récent d'abord</option>
+            <option value="asc">Plus ancien d'abord</option>
+          </select></label>
+        </div>
+        <div id="quoteList" class="quote-list"></div>
+      </section>
+    </section>
+
+    <!-- ENTREPRISE -->
+    <section class="view" data-view="entreprise" aria-labelledby="company-title" hidden>
+      <form class="panel" id="companyForm" novalidate>
+        <div class="heading"><div><p class="eyebrow">PROFIL</p><h2 id="company-title">Mon entreprise</h2></div><span class="step">Apparaît sur les devis</span></div>
+        <div class="fields">
+          <label>Nom commercial<input name="coName" autocomplete="organization" maxlength="120"></label>
+          <label>Nom du dirigeant<input name="coOwner" autocomplete="name" maxlength="120"></label>
+          <label class="wide">Adresse<input name="coAddress" autocomplete="street-address" maxlength="160"></label>
+          <label>Code postal<input name="coZip" inputmode="numeric" maxlength="10"></label>
+          <label>Ville<input name="coCity" maxlength="80"></label>
+          <label>SIRET<input name="coSiret" inputmode="numeric" maxlength="20"></label>
+          <label>Numéro de TVA intracommunautaire<input name="coVat" maxlength="30"></label>
+          <label>Téléphone<input name="coPhone" type="tel" autocomplete="tel" maxlength="30"></label>
+          <label>Email<input name="coEmail" type="email" autocomplete="email" maxlength="120"></label>
+          <label>Site internet<input name="coWeb" inputmode="url" maxlength="120"></label>
+          <label>Régime de TVA<select name="coRegime">
+            <option value="assujetti">Assujetti à la TVA</option>
+            <option value="non-assujetti">Non assujetti (TVA non applicable)</option>
+          </select></label>
+          <label class="wide">Coordonnées bancaires (facultatif)<textarea name="coBank" rows="2" maxlength="300"></textarea></label>
+          <label class="wide">Mention complémentaire à afficher sur le devis (facultatif)<textarea name="coLegal" rows="2" maxlength="500"></textarea></label>
+        </div>
+        <div id="companyMessages" class="messages" role="alert" hidden></div>
+        <div class="actions"><button class="primary" type="submit">Enregistrer le profil</button></div>
+      </form>
+
+      <section class="panel">
+        <div class="heading"><div><p class="eyebrow">SAUVEGARDE</p><h2>Exporter mes données</h2></div></div>
+        <p class="hint">Télécharge un fichier contenant votre profil et tous vos devis. Gardez-le en lieu sûr : sans lui, les données ne sont pas récupérables si le navigateur est effacé.</p>
+        <button class="secondary block" type="button" id="exportData">Exporter la sauvegarde (.json)</button>
+      </section>
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./calc.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>

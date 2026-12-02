@@ -1,0 +1,8 @@
+{
+  "name": "devia-2.0",
+  "private": true,
+  "description": "DEVIA 2.0 — devis artisan (prototype statique)",
+  "scripts": {
+    "test": "node --test tests/calc.test.js"
+  }
+}

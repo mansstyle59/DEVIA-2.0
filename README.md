@@ -1,19 +1,33 @@
-# DEVIA 2.0 — Starter MVP
+# DEVIA 2.0 — devis artisan (phase 1)
 
-Socle autonome de départ pour l'application de devis artisan.
+Application statique (HTML, CSS, JavaScript sans dépendance) pour créer des devis, les enregistrer
+sur l'appareil et les imprimer en PDF A4.
 
-## Fonctionnalités du prototype
-- Interface responsive mobile / ordinateur, identité bleu nuit et violet.
-- Formulaire client et description de chantier.
-- Dictée vocale française lorsque le navigateur la prend en charge.
-- Ajout / suppression de prestations.
-- Calcul automatique HT, TVA et TTC.
-- Enregistrement local des devis dans le navigateur.
-- Impression / export PDF via le navigateur.
-- Logo SVG, manifeste PWA et safe areas iPhone.
+## Fonctionnalités (phase 1)
+- Accueil avec résumé, derniers devis et bouton « Nouveau devis ».
+- Devis : client, objet, description (dictée navigateur ou clavier), prestations, conditions.
+- Prestations : désignation, détail, quantité, unité, prix HT, remise, TVA par ligne (20 / 10 / 5,5 / 0 % ou non applicable).
+- Calculs : total brut, remises, HT, TVA par taux, TTC, acompte (% ou €) et solde.
+- Numérotation automatique `DEV-AAAA-0001`.
+- Mes devis : recherche, filtre par statut, tri, modification, duplication, suppression, statuts (en préparation, envoyé, accepté, refusé, archivé), mention « Expiré » automatique.
+- Mon entreprise : profil, régime de TVA, mentions et coordonnées bancaires facultatives, export JSON de sauvegarde.
+- Aperçu A4 : plein écran sur iPhone, colonne à côté du formulaire sur ordinateur. « Imprimer / PDF » passe par la boîte d'impression du navigateur.
+
+## Mise en page
+- Mobile (iPhone en priorité) : en-tête opaque, navigation fixe en bas, zones de sécurité `env(safe-area-inset-*)`, saisie en 16 px minimum.
+- Ordinateur (à partir de 960 px) : navigation en haut, formulaire et aperçu côte à côte. Ce n'est pas un agrandissement du mobile.
+
+## Données
+Tout est stocké dans le navigateur (localStorage). Les données ne sont pas synchronisées.
+Utilisez « Mon entreprise › Exporter la sauvegarde » régulièrement. Un ancien prototype (`devia2_quotes_v1`)
+est migré à la lecture ; cette clé n'est jamais supprimée.
 
 ## Tester
-Ouvrir `index.html` ou lancer `python3 -m http.server 8000`.
+- Tests des calculs : `npm test` (Node 18+, aucune dépendance).
+- Vérification manuelle : ouvrir `index.html` ou lancer `python3 -m http.server 8000`.
 
-## Limites
-Ce prototype n'a pas encore de compte utilisateur, base distante, synchronisation cloud, génération IA de prix ni signature électronique. Les données restent sur l'appareil. Ne pas utiliser avec de vraies données clients avant sécurisation, conformité RGPD et sauvegarde.
+## Hors périmètre de la phase 1
+Comptes et base distante, contrôle d'accès (clé), synchronisation, logo, signature électronique,
+IA et commandes vocales avancées, réponse vocale, factures et acomptes encaissés, catalogue de prestations.
+Les mentions légales (TVA non applicable, pénalités, indemnité de recouvrement) doivent être
+validées avant tout envoi à un client : le prototype n'en impose aucune.
